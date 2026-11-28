@@ -1,56 +1,54 @@
-
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
+import { GraduationCap, UserCheck } from "lucide-react";
+import { login } from "../services/authService";
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
+    const navigate = useNavigate();
+    const location = useLocation();
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
         setLoading(true);
 
-        // /api/auth/login
-
-
-
         const formData = new FormData(e.target);
-
-
-
-        const loginData = {
-            email: formData.get("email"),
-            password: formData.get("password"),
-        };
+        const email = formData.get("email");
+        const password = formData.get("password");
 
         try {
-            const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/auth/login`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(loginData),
-                }
-            );
+            const { user } = await login(email, password);
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Login failed. Please try again.");
+            // Return to previous protected route if available
+            const from = location.state?.from;
+            if (from) {
+                const destination =
+                    typeof from === "string"
+                        ? from
+                        : from.pathname + (from.search || "");
+                navigate(destination, { replace: true });
+                return;
             }
 
-            console.log("Login successful:", data);
-
-            alert(data.message || "Login successful!");
-
-            // Token handling and navigation will be added next.
-
+            // Redirect based on user role
+            if (user?.role === "ADMIN") {
+                navigate("/admin/dashboard", { replace: true });
+            } else if (user?.role === "TUTOR") {
+                navigate("/tutor/dashboard", { replace: true });
+            } else {
+                navigate("/student/dashboard", { replace: true });
+            }
         } catch (err) {
-            setError(err.message || "Something went wrong.");
+            const message =
+                err.response?.data?.errors?.[0]?.message ||
+                err.response?.data?.message ||
+                err.message ||
+                "Login failed. Please try again.";
+            setError(message);
         } finally {
             setLoading(false);
         }
@@ -84,7 +82,7 @@ export default function Login() {
                     <div className="mt-10 grid grid-cols-2 gap-3 sm:max-w-md">
 
                         <div className="rounded-md border border-base-content/30 p-4">
-                            <span className="text-2xl">🎓</span>
+                            <GraduationCap className="h-6 w-6 text-primary" strokeWidth={1.5} />
                             <h3 className="mt-3 text-sm font-bold">
                                 Personalized Learning
                             </h3>
@@ -94,7 +92,7 @@ export default function Login() {
                         </div>
 
                         <div className="rounded-md border border-base-content/30 p-4">
-                            <span className="text-2xl">👨‍🏫</span>
+                            <UserCheck className="h-6 w-6 text-primary" strokeWidth={1.5} />
                             <h3 className="mt-3 text-sm font-bold">
                                 Expert Tutors
                             </h3>
@@ -217,7 +215,11 @@ export default function Login() {
 
                         <p className="text-center text-sm text-base-content/70">
                             New to TutorHub?{" "}
-                            <Link to="/signup" className="font-bold text-primary hover:underline">
+                            <Link
+                                to="/signup"
+                                state={{ from: location.state?.from }}
+                                className="font-bold text-primary hover:underline"
+                            >
                                 Create an account
                             </Link>
                         </p>

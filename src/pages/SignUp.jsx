@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
+import { GraduationCap, UserCheck } from "lucide-react";
+import { register } from "../services/authService";
 
 export default function Register() {
     const [role, setRole] = useState("STUDENT");
@@ -7,56 +9,51 @@ export default function Register() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
+    const navigate = useNavigate();
+    const location = useLocation();
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
-
-        const formData = new FormData(e.target);
-
-        const password = formData.get("password");
-        // const confirmPassword = formData.get("confirmPassword");
-
-        // if (password !== confirmPassword) {
-        //     setError("Passwords do not match.");
-        //     return;
-        // }
-
         setLoading(true);
 
-        const registerData = {
-            name: formData.get("name").trim(),
-            email: formData.get("email").trim(),
-            password,
-            role,
-        };
+        const formData = new FormData(e.target);
+        const name = formData.get("name")?.trim();
+        const email = formData.get("email")?.trim();
+        const password = formData.get("password");
 
         try {
-            const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/auth/register`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(registerData),
-                }
-            );
+            const { user } = await register({
+                name,
+                email,
+                password,
+                role: role === "TUTOR" ? "TUTOR" : "STUDENT",
+            });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Registration failed.");
+            // Return to intended destination if registered as student
+            const from = location.state?.from;
+            if (from && user?.role === "STUDENT") {
+                const destination =
+                    typeof from === "string"
+                        ? from
+                        : from.pathname + (from.search || "");
+                navigate(destination, { replace: true });
+                return;
             }
 
-            alert(data.message || "Registration successful!");
-
-            e.target.reset();
-            setRole("STUDENT");
-
-            console.log("Registration response:", data);
-
+            // Redirect based on registered role
+            if (user?.role === "TUTOR") {
+                navigate("/tutor/dashboard", { replace: true });
+            } else {
+                navigate("/student/dashboard", { replace: true });
+            }
         } catch (err) {
-            setError(err.message || "Something went wrong.");
+            const message =
+                err.response?.data?.errors?.[0]?.message ||
+                err.response?.data?.message ||
+                err.message ||
+                "Registration failed. Please try again.";
+            setError(message);
         } finally {
             setLoading(false);
         }
@@ -90,7 +87,7 @@ export default function Register() {
                     <div className="mt-10 grid grid-cols-2 gap-3 sm:max-w-md">
 
                         <div className="rounded-md border border-base-content/30 p-4">
-                            <span className="text-2xl">🎓</span>
+                            <GraduationCap className="h-6 w-6 text-primary" strokeWidth={1.5} />
                             <h3 className="mt-3 text-sm font-bold">
                                 For Students
                             </h3>
@@ -100,7 +97,7 @@ export default function Register() {
                         </div>
 
                         <div className="rounded-md border border-base-content/30 p-4">
-                            <span className="text-2xl">👨‍🏫</span>
+                            <UserCheck className="h-6 w-6 text-primary" strokeWidth={1.5} />
                             <h3 className="mt-3 text-sm font-bold">
                                 For Tutors
                             </h3>
@@ -147,23 +144,23 @@ export default function Register() {
                                 <button
                                     type="button"
                                     onClick={() => setRole("STUDENT")}
-                                    className={`rounded-md border p-3 text-sm font-semibold transition ${role === "STUDENT"
+                                    className={`inline-flex items-center justify-center gap-2 rounded-md border p-3 text-sm font-semibold transition ${role === "STUDENT"
                                         ? "border-primary bg-primary text-primary-content"
                                         : "border-base-content/30 hover:border-primary"
                                         }`}
                                 >
-                                    🎓 Student
+                                    <GraduationCap className="h-4 w-4" /> Student
                                 </button>
 
                                 <button
                                     type="button"
                                     onClick={() => setRole("TUTOR")}
-                                    className={`rounded-md border p-3 text-sm font-semibold transition ${role === "TUTOR"
+                                    className={`inline-flex items-center justify-center gap-2 rounded-md border p-3 text-sm font-semibold transition ${role === "TUTOR"
                                         ? "border-primary bg-primary text-primary-content"
                                         : "border-base-content/30 hover:border-primary"
                                         }`}
                                 >
-                                    👨‍🏫 Tutor
+                                    <UserCheck className="h-4 w-4" /> Tutor
                                 </button>
 
                             </div>
@@ -236,9 +233,6 @@ export default function Register() {
                                     </button>
                                 </div>
                             </div>
-
-                            {/* CONFIRM PASSWORD */}
-
 
                             {/* ERROR MESSAGE */}
                             {error && (
