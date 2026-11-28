@@ -1,124 +1,123 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
+import { GraduationCap, Check, BookOpen, Star } from "lucide-react";
 
+export default function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-base-200/40 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-8">
+        {/* Left Column: Value Proposition & CTAs */}
+        <div className="lg:col-span-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+            <GraduationCap className="h-3.5 w-3.5" strokeWidth={2} />
+            Expert 1-on-1 Tutoring
+          </div>
 
-const Hero = () => {
-    return (
-        <div>
-            {/* Hero */}
-            <section className="relative bg-base-200 px-6 py-20 md:py-28">
-                <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
-                    <div>
-                        <span className="badge badge-primary badge-outline mb-6 px-3 py-3">
-                            Your learning journey starts here
-                        </span>
+          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-base-content sm:text-5xl lg:text-6xl">
+            Learn Better.
+            <br />
+            Grow Faster.
+            <br />
+            <span className="text-primary">Achieve More.</span>
+          </h1>
 
-                        <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                            Learn Better.
-                            <br />
-                            Grow Faster.
-                            <br />
-                            <span className=" text-primary ">Achieve More.</span>
-                        </h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-base-content/70 sm:text-lg">
+            Connect with verified subject experts for personalized, interactive sessions. Advance your skills at your own pace with transparent coin rates and flexible scheduling.
+          </p>
 
-                        <p className="mt-6 max-w-xl text-base leading-7 text-base-content/70 md:text-lg">
-                            Great learning starts with the right guidance. Discover tutors,
-                            explore new subjects, and take the next step toward your goals
-                            with TutorHub.
-                        </p>
+          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
+            <Link
+              to="/tutors"
+              className="btn btn-primary btn-md sm:btn-lg font-bold shadow-sm transition-all hover:shadow-md"
+            >
+              Find a Tutor <span aria-hidden="true">→</span>
+            </Link>
 
-                        <div className="mt-8 flex flex-col  md:flex-row  gap-4 ">
-                            <Link
-                                to="/student/find-tutors"
-                                className="btn btn-primary btn-lg"
-                            >
-                                Find a Tutor <span aria-hidden="true">→</span>
-                            </Link>
+            <Link
+              to="/signup"
+              className="btn btn-outline btn-md sm:btn-lg font-semibold border-base-300 hover:border-primary hover:bg-primary/5 hover:text-primary transition-all"
+            >
+              Become a Tutor
+            </Link>
+          </div>
 
-                            <Link
-                                to="/tutor/register"
-                                className="btn btn-outline btn-lg"
-                            >
-                                Become a Tutor
-                            </Link>
-                        </div>
-
-                        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-base-content/70">
-                            <span>✓ Personalized learning</span>
-                            <span>✓ Flexible sessions</span>
-                            <span>✓ Learning for everyone</span>
-                        </div>
-                    </div>
-
-                    {/* Hero Illustration */}
-                    <div className="relative mx-auto w-full max-w-lg">
-                        <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-primary/10 blur-2xl" />
-                        <div className="absolute -bottom-5 -left-5 h-32 w-32 rounded-full bg-secondary/10 blur-2xl" />
-
-                        <div className="relative rounded-3xl border border-base-300 bg-base-100 p-5 shadow-xl sm:p-8">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-sm text-base-content/60">
-                                        Your learning space
-                                    </p>
-                                    <h2 className="mt-1 text-xl font-bold">
-                                        What will you learn today?
-                                    </h2>
-                                </div>
-                                <span className="text-3xl">🎓</span>
-                            </div>
-
-                            <div className="mt-7 rounded-2xl bg-primary/10 p-5">
-                                <div className="flex items-center gap-4">
-                                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-2xl text-primary-content">
-                                        📚
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold">Keep growing</h3>
-                                        <p className="mt-1 text-sm text-base-content/70">
-                                            One lesson at a time.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="mt-5 h-2 overflow-hidden rounded-full bg-base-300">
-                                    <div className="h-full w-2/3 rounded-full bg-primary" />
-                                </div>
-                                <p className="mt-2 text-xs text-base-content/60">
-                                    Every step forward matters.
-                                </p>
-                            </div>
-
-                            <div className="mt-5 grid grid-cols-2 gap-4">
-                                <div className="rounded-xl border border-base-300 p-4">
-                                    <span className="text-2xl">💡</span>
-                                    <h3 className="mt-2 font-semibold">New Skills</h3>
-                                    <p className="mt-1 text-xs text-base-content/60">
-                                        Explore your interests
-                                    </p>
-                                </div>
-                                <div className="rounded-xl border border-base-300 p-4">
-                                    <span className="text-2xl">🚀</span>
-                                    <h3 className="mt-2 font-semibold">Your Goals</h3>
-                                    <p className="mt-1 text-xs text-base-content/60">
-                                        Make real progress
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="mt-5 flex items-center gap-3 rounded-xl bg-base-200 p-4">
-                                <span className="text-2xl">✨</span>
-                                <p className="text-sm">
-                                    <span className="font-semibold">Your potential is limitless.</span>
-                                    <br />
-                                    Start learning something new today.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-base-content/70 sm:text-sm">
+            <span className="flex items-center gap-1.5">
+              <Check className="h-3.5 w-3.5 text-success" strokeWidth={2.5} /> Personalized sessions
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Check className="h-3.5 w-3.5 text-success" strokeWidth={2.5} /> Escrow-protected coins
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Check className="h-3.5 w-3.5 text-success" strokeWidth={2.5} /> Verified instructors
+            </span>
+          </div>
         </div>
-    );
-};
 
-export default Hero;
+        {/* Right Column: Platform Stats Card */}
+        <div className="lg:col-span-5">
+          <div className="relative mx-auto w-full max-w-md rounded-3xl border border-base-300 bg-base-100 p-6 shadow-md sm:p-7">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-base-200 pb-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                  Learning Portal
+                </span>
+                <h2 className="mt-0.5 text-lg font-bold text-base-content">
+                  Platform at a Glance
+                </h2>
+              </div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <BookOpen className="h-5 w-5" strokeWidth={1.5} />
+              </div>
+            </div>
+
+            {/* Stats row */}
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-base-200 bg-base-200/50 p-3.5">
+                <span className="text-xs text-base-content/60 font-medium">Available Tutors</span>
+                <p className="mt-1 text-xl font-extrabold text-base-content tabular-nums">120+</p>
+                <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-success font-semibold">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-success" />
+                  Ready to book
+                </span>
+              </div>
+              <div className="rounded-xl border border-base-200 bg-base-200/50 p-3.5">
+                <span className="text-xs text-base-content/60 font-medium">Session Rating</span>
+                <p className="mt-1 text-xl font-extrabold text-base-content tabular-nums">4.9 / 5.0</p>
+                <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-base-content/60">
+                  <Star className="h-3 w-3 fill-amber-400 text-amber-400" strokeWidth={1} />
+                  98% Satisfied
+                </span>
+              </div>
+            </div>
+
+            {/* Additional Stats */}
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-base-200 bg-base-200/50 p-3.5">
+                <span className="text-xs text-base-content/60 font-medium">Sessions Booked</span>
+                <p className="mt-1 text-xl font-extrabold text-base-content tabular-nums">500+</p>
+                <span className="mt-0.5 inline-block text-[11px] text-base-content/60">All-time sessions</span>
+              </div>
+              <div className="rounded-xl border border-base-200 bg-base-200/50 p-3.5">
+                <span className="text-xs text-base-content/60 font-medium">Subjects Covered</span>
+                <p className="mt-1 text-xl font-extrabold text-base-content tabular-nums">30+</p>
+                <span className="mt-0.5 inline-block text-[11px] text-base-content/60">Disciplines</span>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="mt-4 flex items-center justify-between rounded-xl bg-base-200/80 p-3 text-xs text-base-content/80">
+              <span className="font-medium">Ready to start your next chapter?</span>
+              <Link
+                to="/tutors"
+                className="font-bold text-primary hover:underline"
+              >
+                Find Tutors →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,7 +1,24 @@
-
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
+import { useAuthStore } from "../../store/authStore";
+import { logout } from "../../services/authService";
 
 export default function PublicNavbar() {
+    const user = useAuthStore((state) => state.user);
+    const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        await logout();
+        navigate("/login");
+    };
+
+    const dashboardPath =
+        user?.role === "ADMIN"
+            ? "/admin/dashboard"
+            : user?.role === "TUTOR"
+            ? "/tutor/dashboard"
+            : "/student/dashboard";
+
     const navLinkClass = ({ isActive }) =>
         `font-medium transition-colors ${isActive
             ? "text-primary"
@@ -29,6 +46,10 @@ export default function PublicNavbar() {
                             Home
                         </NavLink>
 
+                        <NavLink to="/tutors" className={navLinkClass}>
+                            Find Tutors
+                        </NavLink>
+
                         <NavLink to="/about" className={navLinkClass}>
                             About
                         </NavLink>
@@ -42,7 +63,6 @@ export default function PublicNavbar() {
                 {/* Actions */}
                 <div className="navbar-end flex-nowrap gap-1 sm:gap-2">
 
-                    {/* Theme Toggle */}
                     {/* Theme Toggle */}
                     <label className="swap swap-rotate btn btn-ghost btn-square btn-sm shrink-0">
 
@@ -73,19 +93,54 @@ export default function PublicNavbar() {
 
                     </label>
 
-                    <Link
-                        to="/login"
-                        className="btn btn-ghost btn-sm sm:btn-md"
-                    >
-                        Log in
-                    </Link>
+                    {isAuthenticated ? (
+                        <>
+                            <Link
+                                to={dashboardPath}
+                                className="flex items-center gap-2 btn btn-ghost btn-sm sm:btn-md"
+                                title="Go to Dashboard"
+                            >
+                                {user?.profileImage ? (
+                                    <img
+                                        src={user.profileImage}
+                                        alt={user.name || "User"}
+                                        className="h-6 w-6 rounded-full object-cover ring-1 ring-primary/30"
+                                    />
+                                ) : (
+                                    <div className="avatar placeholder">
+                                        <div className="h-6 w-6 rounded-full bg-primary/20 text-primary text-[10px] font-bold">
+                                            {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
+                                        </div>
+                                    </div>
+                                )}
+                                <span className="hidden sm:inline">Dashboard</span>
+                            </Link>
 
-                    <Link
-                        to="/signup"
-                        className="btn btn-primary btn-sm sm:btn-md"
-                    >
-                        Get Started
-                    </Link>
+                            <button
+                                type="button"
+                                onClick={handleLogout}
+                                className="btn btn-primary btn-sm sm:btn-md"
+                            >
+                                Log out
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <Link
+                                to="/login"
+                                className="btn btn-ghost btn-sm sm:btn-md"
+                            >
+                                Log in
+                            </Link>
+
+                            <Link
+                                to="/signup"
+                                className="btn btn-primary btn-sm sm:btn-md"
+                            >
+                                Get Started
+                            </Link>
+                        </>
+                    )}
 
                     {/* Mobile menu */}
                     <div className="dropdown dropdown-end md:hidden">
@@ -116,8 +171,20 @@ export default function PublicNavbar() {
                             className="menu dropdown-content z-50 mt-3 w-52 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
                         >
                             <li><NavLink to="/" end>Home</NavLink></li>
+                            <li><NavLink to="/tutors">Find Tutors</NavLink></li>
                             <li><NavLink to="/about">About</NavLink></li>
                             <li><NavLink to="/contact">Contact</NavLink></li>
+                            {isAuthenticated ? (
+                                <>
+                                    <li><Link to={dashboardPath}>Dashboard</Link></li>
+                                    <li><button type="button" onClick={handleLogout}>Log out</button></li>
+                                </>
+                            ) : (
+                                <>
+                                    <li><Link to="/login">Log in</Link></li>
+                                    <li><Link to="/signup">Get Started</Link></li>
+                                </>
+                            )}
                         </ul>
                     </div>
 

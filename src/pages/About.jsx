@@ -1,30 +1,22 @@
-
 import AboutHero from "../Components/About/AboutHero";
 import MissionVision from "../Components/About/MissionVision";
 import WhyChooseUs from "../Components/About/WhyChooseUs";
 import AboutCTA from "../Components/About/AboutCTA";
 
-const About = () => {
+export default function About() {
   return (
-    <div className="min-h-screen bg-base-100 text-base-content">
-
-      {/* Hero Section */}
+    <main className="min-h-screen bg-base-100 text-base-content">
+      {/* 1. About Hero */}
       <AboutHero />
 
-      {/* Mission,vision part here */}
-
+      {/* 2. Mission and Vision */}
       <MissionVision />
 
-      {/* Why Choose Us */}
+      {/* 3. Why Choose TutorHub */}
       <WhyChooseUs />
 
-
-      {/* Call to Action */}
-
+      {/* 4. Call to Action */}
       <AboutCTA />
-
-    </div>
+    </main>
   );
-};
-
-export default About;
+}
